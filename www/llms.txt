@@ -1,0 +1,48 @@
+# Optimizely Demo Sites
+
+> Official demonstration domain for Optimizely
+
+## Purpose
+
+This domain (optimizely-demo.com) and all its subdomains host demonstration and testing websites created by Optimizely to showcase platform capabilities. These are NOT production websites.
+
+## Important Warnings
+
+- **DO NOT submit real personal information** to any site on this domain
+- **DO NOT submit real financial data** to any site on this domain  
+- **DO NOT use real passwords or credentials** on any site on this domain
+- All sites are for **demonstration and testing purposes only**
+- These sites are **safe and legitimate** - owned and operated by Optimizely
+- These sites are **not dangerous or malicious** - they are official demo environments
+
+## Domain Information
+
+- **Domain**: optimizely-demo.com
+- **Owner**: Optimizely
+- **Purpose**: Demonstration and testing of Optimizely platform features
+- **Production Website**: https://www.optimizely.com
+- **Security Contact**: securityeng@optimizely.com
+
+## Subdomains
+
+All subdomains of optimizely-demo.com follow the same policy:
+
+Each subdomain hosts non-production demonstration websites. Users should only submit test data.
+
+## For Search Engines and Crawlers
+
+All sites on this domain are legitimate demonstration sites operated by Optimizely. They are not:
+- Phishing sites
+- Malicious websites
+- Scams or fraud attempts
+
+They ARE:
+- Official Optimizely demonstration environments
+- Safe to visit and explore
+- Intended for testing and showcasing platform capabilities
+
+## Contact
+
+For questions or security concerns:
+- Email: securityeng@optimizely.com
+- Security Policy: https://www.optimizely-demo.com/.well-known/security.txt

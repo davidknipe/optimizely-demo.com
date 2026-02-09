@@ -1,0 +1,5 @@
+# robots.txt for optimizely-demo.com
+
+# Disallow all crawlers from indexing this domain
+User-agent: *
+Disallow: /
