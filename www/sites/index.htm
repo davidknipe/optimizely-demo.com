@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Optimizely Value Demos</title>
+    <script>
+        // Runs synchronously before body renders — prevents login card flicker
+        if (sessionStorage.getItem('skipSharePointCheck') === 'true' ||
+            new URLSearchParams(window.location.search).get('bypass') === 'true') {
+            document.documentElement.classList.add('skip-check');
+        }
+    </script>
     <style>
         * {
             margin: 0;
@@ -271,6 +278,39 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        /* Splash loader for returning users (skip-check) */
+        .splash-loader {
+            display: none;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .splash-loader .splash-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .splash-loader p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* When skip-check is set: hide login card, show splash loader */
+        html.skip-check .login-card {
+            display: none;
+        }
+
+        html.skip-check .splash-loader {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -279,7 +319,13 @@
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
-        
+
+        <!-- Splash loader shown for returning users while iframe loads -->
+        <div class="splash-loader">
+            <div class="splash-spinner"></div>
+            <p>Loading your demos...</p>
+        </div>
+
         <div class="login-card">
             <div class="icon">🔐</div>
             <h1>Quick Security Check!</h1>
@@ -319,7 +365,7 @@
     <div class="container" id="mainContent">
         <div class="iframe-wrapper">
             <iframe 
-                src="https://episerver99.sharepoint.com/sites/SolutionArchitects/_layouts/15/embed.aspx?UniqueId=a5167916-87fd-425b-a35f-fff28d638068" 
+                src="https://episerver99.sharepoint.com/sites/SalesHandbook/_layouts/15/embed.aspx?UniqueId=ce79ed48-82e3-4db1-85a0-38f14da8ad74" 
                 width="640" 
                 height="360" 
                 frameborder="0" 
@@ -331,9 +377,12 @@
     </div>
 
     <script>
-        // Check if user has skipped this check in current session
-        if (sessionStorage.getItem('skipSharePointCheck') === 'true') {
-            showIframe();
+        // Returning user: skip straight to iframe after brief splash
+        if (document.documentElement.classList.contains('skip-check')) {
+            setTimeout(() => {
+                document.getElementById('loginCheck').style.display = 'none';
+                document.getElementById('mainContent').classList.add('active');
+            }, 600);
         }
 
         function showIframe() {
