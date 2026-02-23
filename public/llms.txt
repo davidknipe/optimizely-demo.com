@@ -9,7 +9,7 @@ This domain (optimizely-demo.com) and all its subdomains host demonstration and 
 ## Important Warnings
 
 - **DO NOT submit real personal information** to any site on this domain
-- **DO NOT submit real financial data** to any site on this domain  
+- **DO NOT submit real financial data** to any site on this domain
 - **DO NOT use real passwords or credentials** on any site on this domain
 - All sites are for **demonstration and testing purposes only**
 - These sites are **safe and legitimate** - owned and operated by Optimizely
